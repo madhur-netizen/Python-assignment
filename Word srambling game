@@ -1,0 +1,47 @@
+import random
+
+# list of words (minimum 10)
+words = [
+    "python", "computer", "program", "keyboard", "internet",
+    "science", "library", "developer", "algorithm", "function"
+]
+
+score = 0
+print("Word Scrambling Game")
+
+while True:
+    # choose random word
+    word = random.choice(words)
+
+    # scramble the word
+    scrambled = list(word)
+    random.shuffle(scrambled)
+    scrambled_word = "".join(scrambled)
+
+    attempts = 3
+    print("\nScrambled word:", scrambled_word)
+
+    # guessing loop
+    while attempts > 0:
+        guess = input("Enter your guess: ").lower()
+
+        if guess == word:
+            print("Correct! You win.")
+            score += 1
+            break
+        else:
+            attempts -= 1
+            print("Wrong guess. Attempts left:", attempts)
+
+    # if user failed
+    if attempts == 0:
+        print("You lost. The correct word was:", word)
+
+    print("Score:", score)
+
+    # play again
+    choice = input("Play again? (y/n): ").lower()
+    if choice != "y":
+        break
+
+print("Game Over")
